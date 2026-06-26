@@ -1,0 +1,15 @@
+# Dockerfile.baseline
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Menyalin package.json dan menginstal dependencies
+COPY package*.json ./
+RUN npm install
+
+# Menyalin seluruh kode aplikasi
+COPY . .
+
+EXPOSE 3000
+
+CMD ["node", "index.js"]
